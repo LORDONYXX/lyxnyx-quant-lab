@@ -1,5 +1,7 @@
 # LYXNYX Quant Lab
 
+[![Quant CI (Ruff + Pytest + Secret Guard)](https://github.com/LORDONYXX/lyxnyx-quant-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/LORDONYXX/lyxnyx-quant-lab/actions/workflows/ci.yml)
+
 ห้องแล็บโค้ดสำหรับตอบคำถามเดียว: **"ระบบนี้ทำเงินจริงหรือเรากำลังโกหกตัวเอง"**
 
 ไม่มี dependency ภายนอก ใช้ Python 3.10+ มาตรฐานล้วน รันได้บนเครื่องเปล่า

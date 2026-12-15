@@ -157,17 +157,17 @@ def _run_sim_numba(
 
             if pos_dir == 1:
                 if lows[t] <= pos_sl:
-                    exit_px = opens[t] if opens[t] <= pos_sl else pos_sl
+                    exit_px = min(opens[t], pos_sl)
                     exited = True
                 elif highs[t] >= pos_tp:
-                    exit_px = opens[t] if opens[t] >= pos_tp else pos_tp
+                    exit_px = max(opens[t], pos_tp)
                     exited = True
             else:
                 if highs[t] >= pos_sl:
-                    exit_px = opens[t] if opens[t] >= pos_sl else pos_sl
+                    exit_px = max(opens[t], pos_sl)
                     exited = True
                 elif lows[t] <= pos_tp:
-                    exit_px = opens[t] if opens[t] <= pos_tp else pos_tp
+                    exit_px = min(opens[t], pos_tp)
                     exited = True
 
             if not exited and bars_held >= max_hold_bars:
@@ -202,11 +202,9 @@ def _run_sim_numba(
         else:
             mtm = equity
 
-        if mtm < 1.0:
-            mtm = 1.0
+        mtm = max(mtm, 1.0)
         equity_curve[t] = mtm
-        if mtm > peak_eq:
-            peak_eq = mtm
+        peak_eq = max(peak_eq, mtm)
         dd_curve[t] = (peak_eq - mtm) / max(peak_eq, 1e-9)
 
     return equity_curve, dd_curve, trade_r[:n_trades], trade_ret[:n_trades]
@@ -220,7 +218,7 @@ def _monte_carlo_numba(
     seed: int,
 ) -> tuple[np.ndarray, np.ndarray, float]:
     """1,000+ iteration Monte Carlo trade-return permutation compiled with Numba @njit."""
-    np.random.seed(seed)  # noqa: NPY002
+    np.random.seed(seed)
     m = len(trade_returns)
     max_dds = np.zeros(n_iter, dtype=np.float64)
     final_rets = np.zeros(n_iter, dtype=np.float64)
@@ -236,14 +234,12 @@ def _monte_carlo_numba(
         peak = 1.0
         mdd = 0.0
         for i in range(m):
-            r = trade_returns[np.random.randint(0, m)]  # noqa: NPY002
+            r = trade_returns[np.random.randint(0, m)]
             perm[i] = r
             eq *= max(0.01, 1.0 + r)
-            if eq > peak:
-                peak = eq
+            peak = max(peak, eq)
             dd = (peak - eq) / peak
-            if dd > mdd:
-                mdd = dd
+            mdd = max(mdd, dd)
         max_dds[k] = mdd
         final_rets[k] = eq - 1.0
         if mdd >= ruin_dd_threshold:

@@ -84,7 +84,7 @@ class CausalHMMRegimeDetector:
 
         # Among remaining two, higher trend efficiency -> 0 (Low-Vol Trend), lower -> 2 (Mean-Reversion Chop)
         low_vol_trend_state = max(remaining, key=lambda x: x[2])[0]
-        chop_state = [st[0] for st in remaining if st[0] != low_vol_trend_state][0]
+        chop_state = next(st[0] for st in remaining if st[0] != low_vol_trend_state)
 
         self.raw_to_semantic_ = {
             low_vol_trend_state: 0,

@@ -17,7 +17,7 @@ import argparse
 import json
 import random
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .backtest import Costs, run_backtest
 from .data import Bar, DataUnavailable, load_csv
@@ -64,7 +64,7 @@ def _load(args: argparse.Namespace) -> tuple[list[Bar], str]:
         bars, market = fetch_with_fallback(
             args.symbol, interval=args.interval, limit=args.limit
         )
-        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ")
         return bars, f"LIVE binance-{market} {stamp}"
     return synthetic_bars(args.demo_bars, seed=args.seed), "DEMO synthetic random walk"
 

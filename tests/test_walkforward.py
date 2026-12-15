@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import itertools
 import unittest
+
+from fixtures import make_bars
 
 from lyxnyx_lab.strategies import EmaCrossStrategy
 from lyxnyx_lab.walkforward import Split, all_r, purged_splits, walk_forward
-
-from fixtures import make_bars
 
 
 class TestSplits(unittest.TestCase):
@@ -16,7 +17,7 @@ class TestSplits(unittest.TestCase):
         self.assertEqual(len(splits), 4)
         tests = [(s.test_start, s.test_end) for s in splits]
         self.assertEqual(tests, [(60, 120), (120, 180), (180, 240), (240, 300)])
-        for earlier, later in zip(splits, splits[1:]):
+        for earlier, later in itertools.pairwise(splits):
             self.assertEqual(earlier.test_end, later.test_start)
 
     def test_train_window_is_purged_and_embargoed(self):

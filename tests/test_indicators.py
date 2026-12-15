@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unittest
 
-from lyxnyx_lab.indicators import adx, atr, ema, hurst_rs, true_range, zscore
-
 from fixtures import make_bars, mutate_future
+
+from lyxnyx_lab.indicators import adx, atr, ema, hurst_rs, true_range, zscore
 
 
 class TestAtr(unittest.TestCase):
@@ -27,7 +27,7 @@ class TestAtr(unittest.TestCase):
         spiked = mutate_future(bars, 150, factor=3.0)
         spiked_values = atr(spiked, 14)
         # The value at i depends on bar i, so only i < 150 must be untouched.
-        for i in range(0, 150):
+        for i in range(150):
             self.assertAlmostEqual(values[i], spiked_values[i], places=12)
 
     def test_true_range_uses_previous_close(self):

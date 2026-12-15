@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import unittest
 
+from fixtures import flat_bars, replace_bar
+
 from lyxnyx_lab.backtest import Costs, run_backtest
 from lyxnyx_lab.data import Bar
 from lyxnyx_lab.strategies import AlwaysLongStrategy
-
-from fixtures import flat_bars, replace_bar
 
 NO_COST = Costs(commission_bps=0.0, slippage_bps=0.0)
 

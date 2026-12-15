@@ -15,9 +15,10 @@ from __future__ import annotations
 
 import unittest
 
+from fixtures import make_bars, mutate_future, signals_over_prefixes, trade_key
+
+from lyxnyx_lab.backtest import BacktestResult as _Result
 from lyxnyx_lab.backtest import (
-    BacktestResult,
-    BacktestResult as _Result,
     Costs,
     PrefixGuard,
     run_backtest,
@@ -25,8 +26,6 @@ from lyxnyx_lab.backtest import (
 from lyxnyx_lab.data import Bar
 from lyxnyx_lab.indicators import atr
 from lyxnyx_lab.strategies import EmaCrossStrategy, NoopStrategy
-
-from fixtures import make_bars, mutate_future, signals_over_prefixes, trade_key
 
 NO_COST = Costs(commission_bps=0.0, slippage_bps=0.0)
 
@@ -55,7 +54,7 @@ class GlobalZScoreStrategy:
         return 0
 
     @classmethod
-    def from_series(cls, bars) -> "GlobalZScoreStrategy":
+    def from_series(cls, bars) -> GlobalZScoreStrategy:
         closes = [bar.close for bar in bars]
         mean = sum(closes) / len(closes)
         stdev = (sum((c - mean) ** 2 for c in closes) / len(closes)) ** 0.5 or 1.0
@@ -124,7 +123,7 @@ class TestFutureMutation(unittest.TestCase):
         a = atr(bars, 14)
         b = atr(mutated, 14)
         # ATR at i uses bar i, so indices strictly before 120 must match.
-        for i in range(0, 120):
+        for i in range(120):
             if a[i] is None:
                 self.assertIsNone(b[i])
             else:

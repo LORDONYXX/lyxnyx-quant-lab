@@ -15,8 +15,9 @@ Trade mechanics (all documented, all deliberate):
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from typing import Protocol, Sequence
+from typing import Protocol
 
 from .data import Bar
 from .indicators import atr

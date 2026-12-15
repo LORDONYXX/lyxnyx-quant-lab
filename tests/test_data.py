@@ -9,7 +9,14 @@ from pathlib import Path
 from unittest import mock
 
 from lyxnyx_lab import data
-from lyxnyx_lab.data import Bar, DataUnavailable, fetch_with_fallback, load_csv, parse_klines, save_csv
+from lyxnyx_lab.data import (
+    Bar,
+    DataUnavailable,
+    fetch_with_fallback,
+    load_csv,
+    parse_klines,
+    save_csv,
+)
 
 SAMPLE = [
     [1_700_000_000_000, "100.0", "110.0", "90.0", "105.0", "12.5", 1_700_003_599_999, "0", 5, "0", "0", "0"],
@@ -61,15 +68,13 @@ class TestCsv(unittest.TestCase):
 
 class TestNetwork(unittest.TestCase):
     def test_retries_then_raises_data_unavailable(self):
-        with mock.patch.object(data, "_http_json", side_effect=urllib.error.URLError("down")) as mocked:
-            with self.assertRaises(DataUnavailable):
-                data.fetch_klines("BTCUSDT", retries=1)
+        with mock.patch.object(data, "_http_json", side_effect=urllib.error.URLError("down")) as mocked, self.assertRaises(DataUnavailable):
+            data.fetch_klines("BTCUSDT", retries=1)
         self.assertEqual(mocked.call_count, 1)
 
     def test_empty_payload_is_not_accepted(self):
-        with mock.patch.object(data, "_http_json", return_value=[]):
-            with self.assertRaises(DataUnavailable):
-                data.fetch_klines("BTCUSDT", retries=1)
+        with mock.patch.object(data, "_http_json", return_value=[]), self.assertRaises(DataUnavailable):
+            data.fetch_klines("BTCUSDT", retries=1)
 
     def test_fallback_uses_futures_then_spot(self):
         calls: list[str] = []

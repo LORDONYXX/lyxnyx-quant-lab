@@ -11,6 +11,7 @@
 คีย์จริงไม่เคยถูกพิมพ์เต็ม มีแค่ 6 ตัวแรก + ความยาว
 """
 from __future__ import annotations
+
 import argparse
 import re
 import subprocess
@@ -74,7 +75,7 @@ def iter_files(target: Path):
 def staged_files() -> list[Path]:
     out = subprocess.run(
         ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
-        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
     )
     return [ROOT / line.strip() for line in out.stdout.splitlines() if line.strip()]
 

@@ -14,8 +14,8 @@ Rules of thumb encoded here:
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Iterable, Sequence
 
 EULER_GAMMA = 0.5772156649015329
 MIN_TRADES_FOR_VERDICT = 30

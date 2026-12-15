@@ -7,7 +7,7 @@ no tuning, and the demo output is there to show the tooling works.
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 from .data import Bar
 from .indicators import ema
